@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenleaf - Plant Paradise</title>
+       <link rel="icon" type="image/x-icon" href="title_img.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #7cb342;
+            --accent-color: #ff5722;
+            --light-color: #f1f8e9;
+            --dark-color: #1b5e20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .nav-item {
+            padding-right: 20px;
+            margin-left: 10px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .plant-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .plant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .plant-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .like-btn,
+        .cart-btn {
+            border: none;
+            background: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .like-btn {
+            color: #ccc;
+        }
+
+        .like-btn.active {
+            color: #e91e63;
+        }
+
+        .cart-btn {
+            color: var(--primary-color);
+        }
+
+        .navbar-brand i {
+            color: green;
+        }
+
+        .navbar-brand i:hover {
+            color: black;
+        }
+
+        .category-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background-color: var(--light-color);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .payment-methods i {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #ddd;
+        }
+
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-icon,
+        .wishlist-icon {
+            position: relative;
+        }
+
+        /* Cart Modal Styles */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+            padding: 0 15px;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 2px solid #eee;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="#"> <i class="fas fa-tree me-2"></i></a>
+                <a class="navbar-brand" href="#">Greenleaf </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="mx-auto">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+                                data-bs-toggle="dropdown">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="indoor-plants.html">Indoor Plants</a></li>
+                                <li><a class="dropdown-item" href="outdoor-plants.html">Outdoor Plants</a></li>
+                                <li><a class="dropdown-item" href="flowering-plants.html">Flowering Plants</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#products">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="d-flex">
+                    <div class="wishlist-icon me-4">
+                        <a href="#" class="text-dark position-relative" data-bs-toggle="modal"
+                            data-bs-target="#wishlistModal">
+                            <i class="fas fa-heart fa-lg"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="#" class="text-dark position-relative" data-bs-toggle="modal"
+                            data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Bring Nature Into Your Home</h1>
+            <p class="lead">Discover the perfect plants to transform your living space</p>
+            <a href="#products" class="btn btn-primary btn-lg mt-3">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Plant Categories Section -->
+    <section class="container mb-5">
+        <h2 class="section-title">Plant Categories</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="category-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Indoor Plants</h3>
+                    <p>Perfect for home and office environments, these plants thrive indoors with minimal sunlight.</p>
+                    <a href="indoor-plants.html" class="btn btn-outline-primary">Explore</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Outdoor Plants</h3>
+                    <p>Transform your garden with our selection of beautiful and hardy outdoor plants.</p>
+                    <a href="outdoor-plants.html" class="btn btn-outline-primary">Explore</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Flowering Plants</h3>
+                    <p>Add color and fragrance to your space with our vibrant flowering plants.</p>
+                    <a href="flowering-plants.html" class="btn btn-outline-primary">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container mb-5">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_1.jpeg" class="card-img-top" alt="Monstera Plant">
+                    <div class="card-body">
+                        <h5 class="card-title">Monstera Deliciosa</h5>
+                        <p class="card-text">A popular tropical plant with unique split leaves.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$34.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Monstera Deliciosa" data-price="34.99"
+                                    data-img="product_1.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Monstera Deliciosa" data-price="34.99"
+                                    data-img="product_1.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_2.jpeg" class="card-img-top" alt="Areca Palm ">
+                    <div class="card-body">
+                        <h5 class="card-title">Areca Palm </h5>
+                        <p class="card-text">A hardy plant that purifies air and thrives in low light.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$24.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Areca Palm " data-price="24.99"
+                                    data-img="product_2.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Areca Palm " data-price="24.99"
+                                    data-img="product_2.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_3.jpeg" class="card-img-top" alt="Fiddle Leaf Fig">
+                    <div class="card-body">
+                        <h5 class="card-title">Fiddle Leaf Fig</h5>
+                        <p class="card-text">A stylish plant with large, violin-shaped leaves.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$49.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Fiddle Leaf Fig" data-price="49.99"
+                                    data-img="product_3.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Fiddle Leaf Fig" data-price="49.99"
+                                    data-img="product_3.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_4.jpeg" class="card-img-top" alt="Peace Lily">
+                    <div class="card-body">
+                        <h5 class="card-title">Peace Lily</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$29.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Peace Lily" data-price="29.99"
+                                    data-img="product_4.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Peace Lily" data-price="29.99"
+                                    data-img="product_4.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 5 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_5.jpeg" class="card-img-top" alt="Japanese Maple">
+                    <div class="card-body">
+                        <h5 class="card-title">Japanese Maple</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$59.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Japanese Maple" data-price="29.99"
+                                    data-img="product_5.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Japanese Maple" data-price="29.99"
+                                    data-img="product_5.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 6 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_6.jpeg" class="card-img-top" alt="Ornamental Grasses">
+                    <div class="card-body">
+                        <h5 class="card-title">Ornamental Grasses</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$89.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Ornamental Grasses" data-price="29.99"
+                                    data-img="product_6.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Ornamental Grasses" data-price="29.99"
+                                    data-img="product_6.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 7 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_7.jpeg" class="card-img-top" alt="Petunia">
+                    <div class="card-body">
+                        <h5 class="card-title">Petunia</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$107.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Petunia" data-price="29.99"
+                                    data-img="product_7.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Petunia" data-price="29.99"
+                                    data-img="product_7.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 8 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_8.jpeg" class="card-img-top" alt="Peace Lily">
+                    <div class="card-body">
+                        <h5 class="card-title"> Sunflower</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$110.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Sunflower" data-price="29.99"
+                                    data-img="product_8.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Sunflower" data-price="29.99"
+                                    data-img="product_8.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 9 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_9.jpeg" class="card-img-top" alt="Orchid ">
+                    <div class="card-body">
+                        <h5 class="card-title">Orchid </h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$134.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Orchid" data-price="29.99"
+                                    data-img="product_9.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Orchid" data-price="29.99"
+                                    data-img="product_9.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 10 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_10.jpeg" class="card-img-top" alt="Jasmine ">
+                    <div class="card-body">
+                        <h5 class="card-title">Jasmine </h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$23.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Jasmine " data-price="29.99"
+                                    data-img="product_10.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Jasmine " data-price="29.99"
+                                    data-img="product_10.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 11 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_11.jpeg" class="card-img-top" alt="Rose">
+                    <div class="card-body">
+                        <h5 class="card-title">Rose</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$45.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Rose" data-price="29.99"
+                                    data-img="product_11.jpeg"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Rose" data-price="29.99"
+                                    data-img="product_11.jpeg"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- product 12 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card plant-card">
+                    <img src="product_12.jpeg " class="card-img-top" alt="Lavender">
+                    <div class="card-body">
+                        <h5 class="card-title">Lavender</h5>
+                        <p class="card-text">Beautiful flowering plant that helps purify the air.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">$20.99</span>
+                            <div>
+                                <button class="like-btn" data-product="Lavender" data-price="29.99"
+                                    data-img="product_12.jpeg" alt="Lavender img"><i class="far fa-heart"></i></button>
+                                <button class="cart-btn" data-product="Lavender" data-price="29.99"
+                                    data-img="product_12.jpeg" alt="Lavender img"><i
+                                        class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-light py-5 mb-5">
+        <div class="container">
+            <h2 class="section-title">About Greenleaf</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <p class="lead">We believe in the power of plants to transform spaces and lives.</p>
+                    <p>Greenleaf was founded in 2010 with a mission to bring the beauty of nature into every home and
+                        workspace. Our team of horticulture experts carefully selects each plant in our collection to
+                        ensure the highest quality and variety for our customers.</p>
+                    <p>We're committed to sustainable practices and source our plants from ethical growers who share our
+                        passion for environmental responsibility.</p>
+                    <div class="mt-4">
+                        <h4>Our Mission</h4>
+                        <p>To help people create healthier, more beautiful living spaces through the power of plants
+                            while promoting sustainable gardening practices.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="about_plant.webp" class="img-fluid rounded" alt="Plant Nursery">
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary p-3 rounded-circle me-3">
+                                    <i class="fas fa-leaf text-white fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">10,000+</h5>
+                                    <p class="mb-0">Plants Delivered</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary p-3 rounded-circle me-3">
+                                    <i class="fas fa-smile text-white fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">5,000+</h5>
+                                    <p class="mb-0">Happy Customers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container mb-5">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Get in Touch</h5>
+                        <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i> 123 Plant Street, Botany Bay, CA
+                            90210</p>
+                        <p class="card-text"><i class="fas fa-phone me-2"></i> (555) 123-4567</p>
+                        <p class="card-text"><i class="fas fa-envelope me-2"></i> info@greenleaf.com</p>
+                        <div class="mt-4">
+                            <h6>Store Hours:</h6>
+                            <p>Monday-Friday: 9am-7pm<br>Saturday: 10am-6pm<br>Sunday: 11am-5pm</p>
+                        </div>
+                        <div class="mt-4">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62412.520662306866!2d78.07354158942482!3d12.127026035497284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac16f95a63ed01%3A0x3f2cb64e61c93aef!2sDharmapuri%2C%20Tamil%20Nadu%2C%20India!5e0!3m2!1sen!2sus!4v1757914093534!5m2!1sen!2sus"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>Greenleaf</h5>
+                    <p>Bringing nature's beauty to your doorstep. Quality plants for every space and lifestyle.</p>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="#products" class="text-light text-decoration-none">Products</a></li>
+                        <li><a href="#about" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="#contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="indoor-plants.html" class="text-light text-decoration-none">Indoor Plants</a></li>
+                        <li><a href="outdoor-plants.html" class="text-light text-decoration-none">Outdoor Plants</a>
+                        </li>
+                        <li><a href="flowering-plants.html" class="text-light text-decoration-none">Flowering Plants</a>
+                        </li>
+                        <li><a href="#" class="text-light text-decoration-none">Plant Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Payment Methods</h5>
+                    <div class="payment-methods">
+                        <a href="https://paytm.com/" target="_blank"><i class="fab fa-cc-visa"></i></a>
+                        <a href="#"><i class="fab fa-cc-mastercard"></i></a>
+                        <a href="#"><i class="fab fa-cc-amex"></i></a>
+                        <a href="#"><i class="fab fa-cc-paypal"></i></a>
+                        <a href="#"><i class="fab fa-cc-apple-pay"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <h5>Newsletter</h5>
+                        <p>Subscribe for plant care tips and exclusive offers</p>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-0">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2023 Greenleaf. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items">
+                        <!-- Cart items will be dynamically added here -->
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                            <h5>Your cart is empty</h5>
+                            <p>Start shopping to add items to your cart</p>
+                        </div>
+                    </div>
+                    <div class="cart-total d-none">
+                        Total: $<span id="cart-total-amount">0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer d-none" id="cart-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="wishlistModalLabel">Your Wishlist</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="wishlist-items">
+                        <!-- Wishlist items will be dynamically added here -->
+                        <div class="empty-cart-message">
+                            <i class="fas fa-heart fa-3x mb-3"></i>
+                            <h5>Your wishlist is empty</h5>
+                            <p>Start adding items you love to your wishlist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-none" id="wishlist-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Cart and wishlist data
+            let cartItems = [];
+            let wishlistItems = [];
+            const cartCountElement = document.querySelector('.cart-count');
+            const wishlistCountElement = document.querySelector('.wishlist-count');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const wishlistItemsContainer = document.getElementById('wishlist-items');
+            const cartTotalElement = document.getElementById('cart-total-amount');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartTotalContainer = document.querySelector('.cart-total');
+            const wishlistFooter = document.getElementById('wishlist-footer');
+
+            // Like buttons functionality
+            const likeButtons = document.querySelectorAll('.like-btn');
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const product = this.dataset.product;
+                    const price = this.dataset.price;
+                    const img = this.dataset.img;
+                    const icon = this.querySelector('i');
+
+                    // Check if product is already in wishlist
+                    const existingIndex = wishlistItems.findIndex(item => item.product === product);
+
+                    if (existingIndex === -1) {
+                        // Add to wishlist
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.classList.add('active');
+                        wishlistItems.push({ product, price, img, quantity: 1 });
+                        showNotification(`${product} added to wishlist!`);
+                    } else {
+                        // Remove from wishlist
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.classList.remove('active');
+                        wishlistItems.splice(existingIndex, 1);
+                        showNotification(`${product} removed from wishlist!`);
+                    }
+
+                    // Update wishlist count
+                    wishlistCountElement.textContent = wishlistItems.length;
+
+                    // Update wishlist UI
+                    updateWishlistUI();
+                });
+            });
+
+            // Add to cart functionality
+            const cartButtons = document.querySelectorAll('.cart-btn');
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const product = this.dataset.product;
+                    const price = parseFloat(this.dataset.price);
+                    const img = this.dataset.img;
+
+                    // Check if product is already in cart
+                    const existingItem = cartItems.find(item => item.product === product);
+
+                    if (existingItem) {
+                        // Increase quantity
+                        existingItem.quantity += 1;
+                        showNotification(`Another ${product} added to cart!`);
+                    } else {
+                        // Add new item to cart
+                        cartItems.push({ product, price, img, quantity: 1 });
+                        showNotification(`${product} added to cart!`);
+                    }
+
+                    // Update cart count
+                    cartCountElement.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+                    // Update cart UI
+                    updateCartUI();
+                });
+            });
+
+            // Update cart UI
+            function updateCartUI() {
+                if (cartItems.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                            <h5>Your cart is empty</h5>
+                            <p>Start shopping to add items to your cart</p>
+                        </div>
+                    `;
+                    cartFooter.classList.add('d-none');
+                    cartTotalContainer.classList.add('d-none');
+                } else {
+                    cartItemsContainer.innerHTML = '';
+                    let total = 0;
+
+                    cartItems.forEach((item, index) => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+
+                        cartItemsContainer.innerHTML += `
+                            <div class="cart-item">
+                                <img src="${item.img}" alt="${item.product}">
+                                <div class="cart-item-details">
+                                    <h6>${item.product}</h6>
+                                    <div class="d-flex align-items-center">
+                                        <button class="btn btn-sm btn-outline-secondary me-2" onclick="changeQuantity(${index}, -1)">-</button>
+                                        <span>${item.quantity}</span>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="changeQuantity(${index}, 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                                <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromCart(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    });
+
+                    cartTotalElement.textContent = total.toFixed(2);
+                    cartFooter.classList.remove('d-none');
+                    cartTotalContainer.classList.remove('d-none');
+                }
+            }
+
+            // Update wishlist UI
+            function updateWishlistUI() {
+                if (wishlistItems.length === 0) {
+                    wishlistItemsContainer.innerHTML = `
+                        <div class="empty-cart-message">
+                            <i class="fas fa-heart fa-3x mb-3"></i>
+                            <h5>Your wishlist is empty</h5>
+                            <p>Start adding items you love to your wishlist</p>
+                        </div>
+                    `;
+                    wishlistFooter.classList.add('d-none');
+                } else {
+                    wishlistItemsContainer.innerHTML = '';
+
+                    wishlistItems.forEach((item, index) => {
+                        wishlistItemsContainer.innerHTML += `
+                            <div class="cart-item">
+                                <img src="${item.img}" alt="${item.product}">
+                                <div class="cart-item-details">
+                                    <h6>${item.product}</h6>
+                                    <div class="cart-item-price">$${item.price}</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary ms-2" onclick="addToCartFromWishlist(${index})">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromWishlist(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    });
+
+                    wishlistFooter.classList.remove('d-none');
+                }
+            }
+
+            // Function to show notification
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'position-fixed bottom-0 end-0 m-3 alert alert-success alert-dismissible fade show';
+                notification.style.zIndex = '1050';
+                notification.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(notification);
+
+                // Auto remove after 3 seconds
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 3000);
+            }
+
+            // Global functions for cart operations
+            window.changeQuantity = function (index, change) {
+                cartItems[index].quantity += change;
+
+                if (cartItems[index].quantity <= 0) {
+                    cartItems.splice(index, 1);
+                }
+
+                // Update cart count
+                cartCountElement.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+                // Update cart UI
+                updateCartUI();
+            };
+
+            window.removeFromCart = function (index) {
+                const productName = cartItems[index].product;
+                cartItems.splice(index, 1);
+
+                // Update cart count
+                cartCountElement.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+                // Update cart UI
+                updateCartUI();
+
+                showNotification(`${productName} removed from cart!`);
+            };
+
+            window.removeFromWishlist = function (index) {
+                const productName = wishlistItems[index].product;
+                wishlistItems.splice(index, 1);
+
+                // Update wishlist count
+                wishlistCountElement.textContent = wishlistItems.length;
+
+                // Update wishlist UI
+                updateWishlistUI();
+
+                // Update like buttons
+                const likeButtons = document.querySelectorAll('.like-btn');
+                likeButtons.forEach(button => {
+                    if (button.dataset.product === productName) {
+                        const icon = button.querySelector('i');
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        button.classList.remove('active');
+                    }
+                });
+
+                showNotification(`${productName} removed from wishlist!`);
+            };
+
+            window.addToCartFromWishlist = function (index) {
+                const item = wishlistItems[index];
+
+                // Check if product is already in cart
+                const existingItem = cartItems.find(cartItem => cartItem.product === item.product);
+
+                if (existingItem) {
+                    // Increase quantity
+                    existingItem.quantity += 1;
+                } else {
+                    // Add new item to cart
+                    cartItems.push({ ...item });
+                }
+
+                // Update cart count
+                cartCountElement.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+                // Update cart UI
+                updateCartUI();
+
+                showNotification(`${item.product} added to cart!`);
+            };
+        });
+    </script>
+</body>
+
+</html>
