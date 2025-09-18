@@ -1,0 +1,140 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fafafa;
+}
+
+header nav{
+    height: 70px;
+    background-color:rgb(227, 235, 235);;
+}
+.logo{
+    color: black;
+    text-decoration: none;
+    font-size: 35px;
+    margin-right: 25px;
+    font-weight: 400;
+}
+.text-success{
+    color: rgb(3, 54, 3);
+    text-shadow: #1c1f1d;
+}
+
+nav{
+    height: 70px;
+    background-color:rgb(227, 235, 235);
+    padding: 20px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+.logo{
+    font-size: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgb(31, 30, 30);
+    letter-spacing: 5px;
+    margin-left: 30px;
+
+}
+.navbar ul{
+    position: relative;
+    left: 220px;
+}
+li{
+    display: inline-block;
+    padding-left: 10px;
+    position: relative;
+    right: 250px;
+}
+li a{
+    color: black;
+    text-decoration: none;
+    font-size: 18px;
+    margin-right: 25px;
+    font-weight: 400;
+}
+.text-success{
+    color: rgb(0, 42, 0);
+    text-shadow: #1c1f1d;
+}
+.login-btn{
+    display: inline;
+    position: relative;
+    right: 200px;
+}
+.btn-outline{
+    padding: 8px 20px;
+    border: 2px solid rgb(0, 42, 0);
+    border-radius: 30px;
+    background-color: transparent;
+    color: rgb(0, 42, 0);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.header-container{
+   margin-top: 20px;
+}
+.header-container h1{
+    padding-left: 30px;
+    font-size: 30px;
+    color: rgb(0, 42, 0);
+    text-shadow: 2px 2px 4px #aaa;
+}
+.header-container p{
+    padding-top: 10px;
+    padding-left: 30px;
+    font-size: 20px;
+}
+/* plants types */
+.plant-types{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    background-color: #f0f0f0;
+    margin-top: 20px;
+}
+.plant-types img{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: solid 2px #ccc;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+
+}
+.plant-types img:hover{
+    transform: scale(1.05);
+    border-color: rgb(0, 42, 0);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.plant-types div p{
+    padding-left: 50px;
+}
+
+@media screen and (max-width: 600px) {
+    .plant-types{
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .plant-types img{
+        width: 100px;
+        height: 100px;
+    }
+    .plant-types div p{
+        padding-left: 10px;
+    }
+    .navbar ul{
+        display: none;
+    }
+
+}
